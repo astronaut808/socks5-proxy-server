@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [v1.1.0] - 2027-01-01
+
 ### Added
 - Opt-in `ENABLE_UDP_ASSOCIATE` setting (default `false`). With the new SOCKS5 library, enabling it provides full UDP ASSOCIATE relay support; existing configurations without the variable keep working with UDP disabled.
 
