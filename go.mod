@@ -1,6 +1,6 @@
 module github.com/astronaut808/socks5-proxy-server
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/ilyakaznacheev/cleanenv v1.5.0
