@@ -8,11 +8,18 @@ All notable changes to this project will be documented in this file.
 - Opt-in `ENABLE_UDP_ASSOCIATE` setting (default `false`). With the new SOCKS5 library, enabling it provides full UDP ASSOCIATE relay support; existing configurations without the variable keep working with UDP disabled.
 
 ### Changed
-- Update the Go requirement and Docker build toolchain from 1.26.3 to 1.27.4.
+- Update the Go requirement and Docker build toolchain from 1.26.3 to 1.27.5.
+- Update golang.org/x/crypto from 0.59.0 to 0.62.0.
+- Update actions/setup-node from 7.1.0 to 7.2.0.
+- Update `github.com/things-go/go-socks5` from v0.1.4 to v0.1.5.
 - Migrated the SOCKS5 dependency from `github.com/armon/go-socks5` with a `serjs` fork `replace` directive to `github.com/things-go/go-socks5` v0.1.4, used directly.
 - Moved `AllowedIPs` filtering to the listener layer.
 - Update module dependencies.
 - Update CI actions and security tooling, and explicitly select the Debian 13 Distroless runtime image.
+
+### Security
+- Update to Go 1.27.5, addressing standard library advisories GO-2026-7038 (encoding/json) and GO-2026-7052 (net/http2) that were reachable from this service.
+- golang.org/x/net 0.63.0 (CVE-2026-97044, CVE-2026-97047) no longer appears in the module requirements as a result of the golang.org/x/crypto update.
 
 ### Removed
 - The stale `replace github.com/armon/go-socks5 => github.com/serjs/go-socks5` workaround in `go.mod`.
